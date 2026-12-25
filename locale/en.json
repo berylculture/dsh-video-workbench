@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Video workbench",
+    "description": "Turn an idea or narration script into a complete vertical video with subtitles, covers and release materials. Supports prompt-built visual themes, five preset voices and uploaded voice cloning.",
+    "detail": "docs/DETAIL.md"
+  }
+}

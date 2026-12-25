@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>视频工作台 · 3D 模式</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #03050a; }
+  #app { position: relative; width: 1080px; height: 1920px; overflow: hidden; --acc: #5feaff; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+
+  #scan { position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.026) 0 1px, rgba(0,0,0,0) 1px 3px);
+    mix-blend-mode: screen; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 72% 62% at 50% 48%, rgba(0,0,0,0) 42%, rgba(0,0,0,.52) 100%); }
+
+  #hud { position: absolute; inset: 0; pointer-events: none;
+    font-family: "SF Mono", Menlo, monospace; font-size: 21px; letter-spacing: .24em;
+    color: rgba(150,225,255,.72); }
+  #hud .c { position: absolute; }
+  #hud .tl { left: 56px; top: 52px; }
+  #hud .tr { right: 56px; top: 52px; }
+  #hud .bl { left: 56px; bottom: 56px; }
+  #hud .br { right: 56px; bottom: 56px; }
+  #hud .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    background: #ff3e55; box-shadow: 0 0 12px #ff3e55; margin-right: 14px; vertical-align: 1px; }
+  #hud .brand { letter-spacing: .16em; color: rgba(230,245,255,.86); font-family: "PingFang SC", sans-serif; font-size: 26px; font-weight: 600; }
+  #hud .bracket { position: absolute; width: 42px; height: 42px; border-color: rgba(120,220,255,.45); border-style: solid; border-width: 0; }
+  #hud .b-tl { left: 26px; top: 26px; border-left-width: 2px; border-top-width: 2px; }
+  #hud .b-tr { right: 26px; top: 26px; border-right-width: 2px; border-top-width: 2px; }
+  #hud .b-bl { left: 26px; bottom: 26px; border-left-width: 2px; border-bottom-width: 2px; }
+  #hud .b-br { right: 26px; bottom: 26px; border-right-width: 2px; border-bottom-width: 2px; }
+
+  #title { position: absolute; left: 84px; top: 236px; right: 84px; }
+  #kicker { font-family: "SF Mono", Menlo, "PingFang SC", monospace; font-size: 25px; letter-spacing: .16em;
+    color: var(--acc); margin-bottom: 22px; text-shadow: 0 0 18px rgba(95,234,255,.35); }
+  #kicker .kbar { display: inline-block; width: 40px; height: 3px; background: var(--acc);
+    box-shadow: 0 0 14px var(--acc); margin-right: 16px; vertical-align: 7px; }
+  #main { font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    font-size: 92px; font-weight: 800; line-height: 1.17; color: #f4fbff;
+    letter-spacing: .01em; text-shadow: 0 0 46px rgba(95,234,255,.24), 0 6px 30px rgba(0,0,0,.8); }
+  #main .hl { color: var(--acc); text-shadow: 0 0 40px rgba(255,255,255,.18), 0 6px 30px rgba(0,0,0,.8); }
+  #subline { margin-top: 22px; font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+    font-size: 33px; font-weight: 500; color: rgba(206,228,242,.74); letter-spacing: .01em; }
+  #lv { margin-top: 26px; display: flex; gap: 12px; }
+  #lv i { display: block; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--acc); opacity: .45; }
+  #lv i.on { background: var(--acc); opacity: 1; box-shadow: 0 0 16px var(--acc); }
+
+  #sub { position: absolute; left: 56px; right: 56px; bottom: 176px; text-align: center;
+    font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 41px; font-weight: 600;
+    color: #f7fbff; line-height: 1.36; text-shadow: 0 2px 16px #000, 0 0 28px rgba(0,0,0,.95); }
+  #sub .em { color: #5feaff; }
+  #subrule { position: absolute; left: 50%; bottom: 146px; width: 64px; height: 3px; margin-left: -32px;
+    background: linear-gradient(90deg, rgba(95,234,255,0), #5feaff, rgba(95,234,255,0)); opacity: .8; }
+  #labels { position: absolute; left: 64px; right: 64px; top: 490px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; pointer-events: none; }
+  #labels .chip { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 23px; font-weight: 500; letter-spacing: .05em; padding: 9px 20px; border: 1px solid rgba(95,234,255,.42); border-radius: 999px; background: rgba(3,12,26,.72); color: #d6f3ff; text-shadow: 0 0 14px rgba(95,234,255,.28); }
+  #labels .chip:nth-child(2n) { border-color: rgba(255,180,94,.45); color: #ffd8a8; text-shadow: 0 0 14px rgba(255,180,94,.22); }
+
+
+  /* theme-derived palette / light-mode readability */
+  #subrule { background: linear-gradient(90deg, rgba(0,0,0,0), var(--acc), rgba(0,0,0,0)); }
+  body[data-theme-mode="light"] #main { color: var(--theme-ink, #0a1b2e); text-shadow: 0 8px 38px rgba(255,255,255,.9), 0 0 34px rgba(0,0,0,.10); }
+  body[data-theme-mode="light"] #main .hl { text-shadow: 0 8px 38px rgba(255,255,255,.85); }
+  body[data-theme-mode="light"] #subline { color: var(--theme-muted, #516784); text-shadow: 0 2px 15px rgba(255,255,255,.9); }
+  body[data-theme-mode="light"] #sub { color: var(--theme-ink, #0a1b2e); text-shadow: 0 2px 16px rgba(255,255,255,.96); }
+  body[data-theme-mode="light"] #hud { color: var(--theme-muted, #516784); }
+  body[data-theme-mode="light"] #hud .brand { color: var(--theme-ink, #0a1b2e); }
+  body[data-theme-mode="light"] #hud .bracket { border-color: rgba(31,60,120,.35); }
+  body[data-theme-mode="light"] #labels .chip { background: rgba(255,255,255,.86); color: var(--theme-ink, #0a1b2e); text-shadow: none; border-color: color-mix(in srgb, var(--acc) 50%, transparent); }
+  body[data-theme-mode="light"] #labels .chip:nth-child(2n) { color: var(--theme-ink, #0a1b2e); }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+  <div id="scan"></div>
+  <div id="vignette"></div>
+
+  <div id="hud">
+    <div class="c tl"><span class="dot"></span><span class="brand">不上班的产品经理</span></div>
+    <div class="c tr" id="hudGroup">3D MODE</div>
+    <div class="c bl" id="hudLabel">—</div>
+    <div class="c br" id="hudTc">00:00:00</div>
+    <div class="bracket b-tl"></div><div class="bracket b-tr"></div>
+    <div class="bracket b-bl"></div><div class="bracket b-br"></div>
+  </div>
+
+  <div id="title">
+    <div id="kicker"></div>
+    <div id="main"></div>
+    <div id="subline"></div>
+    <div id="lv"></div>
+  </div>
+
+  <div id="sub"><span id="subText"></span></div>
+  <div id="subrule"></div>
+  <div id="labels"></div>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/Pass.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/MaskPass.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="data.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="lib/RGBELoader.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

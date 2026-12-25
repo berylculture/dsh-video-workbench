@@ -1,0 +1,62 @@
+[
+  {
+    "id": "standard-male",
+    "name": "清朗口播 · 男声",
+    "gender": "男",
+    "usage": "口播",
+    "accent": "标准普通话",
+    "description": "声音沉稳清楚，像在把一件事解释给你听。适合观点、知识口播和日常更新。",
+    "providerVoiceId": "d29ea222be234643841d769b9b6afc64",
+    "model": "fish-audio/s3-pro:free",
+    "speed": 0.94,
+    "previewPath": "previews/voice-standard-male.mp3"
+  },
+  {
+    "id": "knowledge-female",
+    "name": "知识讲解 · 女声",
+    "gender": "女",
+    "usage": "口播 / 知识讲解",
+    "accent": "标准普通话",
+    "description": "明亮清晰的年轻女声，适合拆解概念、讲方法和做知识型口播。",
+    "providerVoiceId": "06a081e522b947e582aa4b917bfe3881",
+    "model": "fish-audio/s3-pro:free",
+    "speed": 0.94,
+    "previewPath": "previews/voice-knowledge-female.mp3"
+  },
+  {
+    "id": "podcast-male",
+    "name": "松弛播客 · 男声",
+    "gender": "男",
+    "usage": "播客",
+    "accent": "标准普通话",
+    "description": "有对话感的男声，语速略快、状态放松，适合播客式聊天与经验分享。",
+    "providerVoiceId": "8fe87e31932f49a896ae27eb334d5274",
+    "model": "fish-audio/s3-pro:free",
+    "speed": 0.94,
+    "previewPath": "previews/voice-podcast-male.mp3"
+  },
+  {
+    "id": "podcast-female",
+    "name": "轻松播客 · 女声",
+    "gender": "女",
+    "usage": "播客",
+    "accent": "标准普通话",
+    "description": "清晰流畅的女声，带自然聊天感，适合观点、访谈与播客口吻的内容。",
+    "providerVoiceId": "be40aff9ee7b4d0cba3bb35e924d85b2",
+    "model": "fish-audio/s3-pro:free",
+    "speed": 0.94,
+    "previewPath": "previews/voice-podcast-female.mp3"
+  },
+  {
+    "id": "news-female",
+    "name": "新闻播音 · 女声",
+    "gender": "女",
+    "usage": "播音",
+    "accent": "普通话播音腔",
+    "description": "字正腔圆的播报女声，适合信息密度高的结论、解读与新闻式表达。",
+    "providerVoiceId": "55ed5fcc586f4fd083ddef03c4019021",
+    "model": "fish-audio/s3-pro:free",
+    "speed": 0.94,
+    "previewPath": "previews/voice-news-female.mp3"
+  }
+]

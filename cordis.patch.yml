@@ -1,0 +1,5 @@
+- insert:
+    - id: video-workbench
+      name: '@local/dsh-video-workbench'
+      # Optional: set config.workspaceRoot if you do not want the default
+      # <plugin>/../../video-workbench-data directory.

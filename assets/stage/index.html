@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>Video Workbench Stage</title>
+  <link rel="stylesheet" href="stage.css">
+</head>
+<body data-mode="light" data-texture="grid" data-decor="lab" data-font="sans">
+  <div id="screen">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="bg-texture" aria-hidden="true"></div>
+    <div class="bg-glow glow-a" aria-hidden="true"></div>
+    <div class="bg-glow glow-b" aria-hidden="true"></div>
+    <div class="decor" aria-hidden="true">
+      <div class="decor-bar b1"></div>
+      <div class="decor-bar b2"></div>
+      <div class="decor-bar b3"></div>
+      <div class="decor-ring"></div>
+      <div class="decor-num" id="decorNum">01</div>
+    </div>
+
+    <canvas id="sceneCanvas" width="1080" height="1920" aria-hidden="true"></canvas>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs>
+        <filter id="sketchWobble" x="-2%" y="-2%" width="104%" height="104%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.3" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span id="brandName">不上班的产品经理</span>
+      </div>
+      <div class="topmeta">
+        <span id="topCode">VIDEO WORKBENCH</span>
+        <span class="top-divider">/</span>
+        <span id="counter">01 / 08</span>
+      </div>
+    </div>
+
+    <main id="slide">
+      <div class="chapter">
+        <span class="chapter-line"></span>
+        <span id="kicker">CHAPTER 01</span>
+      </div>
+      <h1 id="title"></h1>
+      <p id="sub"></p>
+      <div id="content"></div>
+    </main>
+
+    <div id="tail" aria-hidden="true">
+      <div class="tail-kicker">THE END / YOUR TURN</div>
+      <div class="tail-title" id="tailTitle">你怎么看？</div>
+      <div class="tail-sub" id="tailSub">评论区聊聊</div>
+      <div class="tail-brand" id="tailBrand">不上班的产品经理</div>
+    </div>
+
+    <div id="caption" aria-live="off"></div>
+
+    <div class="bottombar">
+      <span id="themeName">AI LAB</span>
+      <span class="progress"><i id="progressFill"></i></span>
+      <span id="timecode">00:00 / 00:00</span>
+    </div>
+  </div>
+  <script src="data.js"></script>
+  <script src="scene.js"></script>
+  <script src="stage.js"></script>
+</body>
+</html>

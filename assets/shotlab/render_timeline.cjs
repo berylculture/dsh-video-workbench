@@ -1,0 +1,10 @@
+// Shotlab full-frame renderer.
+// Usage: node render_timeline.cjs <programs.json> <framesDir> [startFrame] [endFrame]
+// programs.json: [{...program, start, end, dur}, ...] (seconds)
+const { chromium } = require('playwright'); const fs=require('fs'), path=require('path');
+const { serveStatic } = require('../stage3d/lib/static_server.cjs');
+(async()=>{ const pf=path.resolve(process.argv[2]); const outDir=path.resolve(process.argv[3]); const slides=JSON.parse(fs.readFileSync(pf,'utf8')); fs.mkdirSync(outDir,{recursive:true}); const total=Math.ceil(Math.max(...slides.map(s=>s.end))*30); const begin=process.argv[4]?Number(process.argv[4]):0; const lim=process.argv[5]?Math.min(Number(process.argv[5]),total):total;
+ const srv=await serveStatic(__dirname); const b=await chromium.launch({args:['--enable-webgl','--ignore-gpu-blocklist']}); let errCount=0;
+ for(let i=0;i<slides.length;i++){ const s=slides[i]; const a=Math.max(begin,Math.floor(s.start*30)); const z=Math.min(lim,Math.ceil(s.end*30)); if(z<=a) continue; const page=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1}); let errs=[]; page.on('pageerror',e=>errs.push(String(e))); await page.goto(srv.url,{waitUntil:'load'}); for(let f=a;f<z;f++){ const t=Math.max(0,f/30-s.start); try{ await page.evaluate(({q,t})=>window.renderShot(q,t),{q:s,t}); }catch(e){ console.log('ERR',i+1,f,String(e).slice(0,160)); errCount++; break; } try{await page.screenshot({path:path.join(outDir,`f_${String(f).padStart(5,'0')}.png`),timeout:120000});}catch(shotErr){console.log('SHOTRETRY',i+1,f,String(shotErr).slice(0,120));await page.waitForTimeout(500);await page.screenshot({path:path.join(outDir,`f_${String(f).padStart(5,'0')}.png`),timeout:120000});} if((f-a)%30===0) console.log('PROGRESS',i+1,f-a,z-a); } if(errs.length){console.log('PAGEERR',i+1,errs[0].slice(0,180));errCount++;} await page.close(); }
+ console.log('DONE',begin,lim,'errors',errCount); await b.close(); await srv.close(); if(errCount) process.exitCode=2;
+})();

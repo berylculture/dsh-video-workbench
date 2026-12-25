@@ -1,0 +1,109 @@
+[
+  {
+    "id": "tech-lab",
+    "name": "AI Lab · 明亮科技",
+    "tagline": "白底浅蓝网格、电光蓝、玻璃质感与清晰的信息结构",
+    "description": "明亮、理性、有秩序的技术解释视觉。白色和浅蓝色网格打底，深蓝大字标题，电光蓝与青蓝作为重点；用清晰的线框、标注和按内容选择的动态场景承载证据、步骤和对比。",
+    "builtin": true,
+    "mode": "light",
+    "texture": "grid",
+    "displayFont": "sans",
+    "pace": "wide",
+    "decor": "lab",
+    "palette": {
+      "bg": "#f4f7fc",
+      "bg2": "#dceaff",
+      "ink": "#0a1b2e",
+      "muted": "#516784",
+      "accent": "#1f6fff",
+      "accent2": "#18b7ea",
+      "highlight": "#ff8a4c",
+      "panel": "#ffffff",
+      "border": "#bfd8ff"
+    },
+    "styleNotes": [
+      "大标题 + 蓝色重点词",
+      "浅色玻璃质感、清晰线框与证据标注",
+      "低对比网格、科技刻度与章节编号",
+      "底部单行白底字幕"
+    ],
+    "previewPaths": [
+      "previews/theme-tech-lab-1.jpg",
+      "previews/theme-tech-lab-2.jpg",
+      "previews/theme-tech-lab-3.jpg"
+    ],
+    "material": "glass"
+  },
+  {
+    "id": "cyber-signal",
+    "name": "赛博高能预告",
+    "tagline": "深海黑、巨型标题、冷光霓虹与按内容生成的高能动态场景",
+    "description": "高能、悬念、带赛博科幻预告气质的深色视觉。深海军蓝黑背景，青蓝和琥珀高光，品红作冲击色；根据内容选择轨道、裂面、粒子流、漏斗、网络、破阵或入口等动态场景，并配有扫描线、数字刻度和 HUD 式标注。",
+    "builtin": true,
+    "mode": "dark",
+    "texture": "scanlines",
+    "displayFont": "sans",
+    "pace": "dense",
+    "decor": "signal",
+    "palette": {
+      "bg": "#050916",
+      "bg2": "#0b1835",
+      "ink": "#f2f8ff",
+      "muted": "#9badd2",
+      "accent": "#5feaff",
+      "accent2": "#ff2fa0",
+      "highlight": "#ffb45e",
+      "panel": "#0c1730",
+      "border": "#29426b"
+    },
+    "styleNotes": [
+      "巨型题目、双行反差标题",
+      "深色 HUD 角标与光栅纹理",
+      "按内容选择动态场景，不固定主体",
+      "青蓝、琥珀、品红高对比配色"
+    ],
+    "previewPaths": [
+      "previews/theme-cyber-signal-1.jpg",
+      "previews/theme-cyber-signal-2.jpg",
+      "previews/theme-cyber-signal-3.jpg"
+    ],
+    "material": "neon"
+  },
+  {
+    "id": "sketchbook",
+    "name": "简笔手记 · 文艺纸本",
+    "tagline": "暖米纸、铅笔线、水彩晕染与手写感",
+    "description": "为个人手记、年度复盘与第一人称讲述准备的简笔纸本视觉：暖米色纸底、轻微纸纹、宋体 / 楷体大标题、棕色墨线与砖红水彩重点；人物和场景像手账一样用简单的线条画出来。",
+    "builtin": true,
+    "mode": "light",
+    "texture": "dots",
+    "displayFont": "serif",
+    "pace": "wide",
+    "decor": "sketch",
+    "material": "paper",
+    "look": "sketch",
+    "palette": {
+      "bg": "#F7F0E2",
+      "bg2": "#EEE3CE",
+      "ink": "#3B372F",
+      "muted": "#817666",
+      "accent": "#B85C43",
+      "accent2": "#6D8D92",
+      "highlight": "#C99543",
+      "panel": "#FCF7EC",
+      "border": "#B8A98F"
+    },
+    "styleNotes": [
+      "暖米纸底、低对比纸纹，不要霓虹与发光像素。",
+      "大标题用宋体或楷体，可用手写感，不要过度加粗。",
+      "铅笔线、圆脸简笔人物、小箭头和手帐贴纸作为辅助。",
+      "砖红与金黄只作重点，场景保持大量留白。",
+      "字幕像手写短句，底部用纸张色块承托。"
+    ],
+    "previewPaths": [
+      "previews/theme-sketchbook-1.jpg",
+      "previews/theme-sketchbook-2.jpg",
+      "previews/theme-sketchbook-3.jpg"
+    ]
+  }
+]

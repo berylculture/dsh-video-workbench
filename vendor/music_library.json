@@ -1,0 +1,77 @@
+{
+  "policy": "Read the narration first, then choose. Do not default to Red. Prefer instrumental/no-vocals mixes. Record every used track in music_history.json; avoid repeats. All Scott Buckley tracks are CC BY 4.0 and require attribution.",
+  "license_url": "https://www.scottbuckley.com.au/library/licensing/",
+  "library_url": "https://www.scottbuckley.com.au/library/",
+  "tracks": [
+    {
+      "id": "red",
+      "title": "Red",
+      "artist": "Scott Buckley",
+      "license": "CC BY 4.0",
+      "page": "https://www.scottbuckley.com.au/library/red/",
+      "audio_url": "http://www.scottbuckley.com.au/library/wp-content/uploads/2018/10/sb_red_altmix.mp3",
+      "attribution": "'Red' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+      "attribution_music": "Music: \"Red\" by Scott Buckley — released under CC-BY 4.0. www.scottbuckley.com.au",
+      "tags": ["dark", "driving", "urgent", "cyberpunk", "cinematic", "electronic", "orchestral"],
+      "energy": 9,
+      "tempo": [135, 155],
+      "notes": "Reference video used this. Alternative no-vocals mix; dark cyberpunk hybrid."
+    },
+    {
+      "id": "aphelion",
+      "title": "Aphelion",
+      "artist": "Scott Buckley",
+      "license": "CC BY 4.0",
+      "page": "https://www.scottbuckley.com.au/library/aphelion/",
+      "audio_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/04/Aphelion.mp3",
+      "attribution": "'Aphelion' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+      "attribution_music": "Music: \"Aphelion\" by Scott Buckley — released under CC-BY 4.0. www.scottbuckley.com.au",
+      "tags": ["epic", "cinematic", "emotional", "build", "sci-fi", "uplift"],
+      "energy": 8,
+      "tempo": [105, 125],
+      "notes": "Slow contemplative start, builds to epic hybrid synth/orchestra."
+    },
+    {
+      "id": "convergence",
+      "title": "Convergence",
+      "artist": "Scott Buckley",
+      "license": "CC BY 4.0",
+      "page": "https://www.scottbuckley.com.au/library/convergence/",
+      "audio_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/04/Convergence.mp3",
+      "attribution": "'Convergence' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+      "attribution_music": "Music: \"Convergence\" by Scott Buckley — released under CC-BY 4.0. www.scottbuckley.com.au",
+      "tags": ["emotional", "melancholic", "driving", "cinematic", "analytical", "hopeful"],
+      "energy": 7,
+      "tempo": [105, 125],
+      "notes": "Strings + synth; driving final 4/4 kick. Good for reasoned/analytic sections."
+    },
+    {
+      "id": "unraveling",
+      "title": "Unraveling",
+      "artist": "Scott Buckley",
+      "license": "CC BY 4.0",
+      "page": "https://www.scottbuckley.com.au/library/unraveling/",
+      "audio_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/05/Unraveling.mp3",
+      "attribution": "'Unraveling' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+      "attribution_music": "Music: \"Unraveling\" by Scott Buckley — released under CC-BY 4.0. www.scottbuckley.com.au",
+      "tags": ["ambient", "introspective", "suspense", "emotional", "reflective", "cinematic"],
+      "energy": 3,
+      "tempo": [75, 95],
+      "notes": "Ambient, introspective strings/synth; slow suspension and hope."
+    },
+    {
+      "id": "starfire",
+      "title": "Starfire",
+      "artist": "Scott Buckley",
+      "license": "CC BY 4.0",
+      "page": "https://www.scottbuckley.com.au/library/starfire/",
+      "audio_url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/01/Starfire.mp3",
+      "attribution": "'Starfire' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+      "attribution_music": "Music: \"Starfire\" by Scott Buckley — released under CC-BY 4.0. www.scottbuckley.com.au",
+      "tags": ["hopeful", "epic", "sci-fi", "heroic", "cinematic", "uplift"],
+      "energy": 8,
+      "tempo": [105, 125],
+      "notes": "Hopeful, epic sci-fi orchestra. Good for optimistic/tech-forward endings."
+    }
+  ]
+}
