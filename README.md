@@ -81,6 +81,10 @@ The renderer is headless Chromium/Playwright + Canvas 2D / Three.js. No Blender 
 - `docs/` — method notes (see especially `docs/PER-CONTENT-3D.md`, `docs/SHOT-PROGRAM.md`)
 - `tools/` — optional experiments/demo story builders
 
+## Frame cache
+
+Rendered PNG frames (`frames/full`) are only an intermediate for ffmpeg, contact sheet and QA. They are **automatically deleted after a successful delivery** to save disk. For debugging set `VW_KEEP_FRAMES=1`; a later rerender can rebuild them.
+
 ## Known limitations
 
 - LLM-written scene code is stochastic: quality checks / visual review matter; per-screen code can occasionally fail at runtime and should be reviewed before publishing.
